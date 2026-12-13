@@ -173,7 +173,7 @@ sealed partial class CrontabFieldImpl
         {
             return InternalParse(str, acc, success, errorSelector);
         }
-        catch (Exception e) when (e is FormatException or CrontabException)
+        catch (Exception e) when (e is FormatException or OverflowException or CrontabException)
         {
             return errorSelector(() => new CrontabException($"'{str}' is not a valid [{Kind}] crontab field expression.", e));
         }
