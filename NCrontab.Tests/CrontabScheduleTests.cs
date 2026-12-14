@@ -395,6 +395,24 @@ public sealed class CrontabScheduleTests
 
     /// <summary>
     /// Test case for
+    /// <a href="https://github.com/atifaziz/NCrontab/issues/43">issue
+    /// #43</a>. A field value or interval that overflows
+    /// <see cref="int"/> must be reported as a <see cref="CrontabException"/>
+    /// (and cause <see cref="CrontabSchedule.TryParse"/> to return <c>null</c>)
+    /// rather than leak an <see cref="OverflowException"/>.
+    /// </summary>
+
+    [TestCase("2222222222222222222222222220 * * * *", false)]
+    [TestCase("* 2222222222222222222222222220 * * * *", true)]
+    [TestCase("*/2222222222222222222222222220 * * * *", false)]
+    [TestCase("* */2222222222222222222222222220 * * * *", true)]
+    [TestCase("1-2222222222222222222222222220 * * * *", false)]
+    [TestCase("* 1-2222222222222222222222222220 * * * *", true)]
+    public void NumberOverflowInField(string expression, bool includingSeconds) =>
+        BadField(expression, includingSeconds);
+
+    /// <summary>
+    /// Test case for
     /// <a href="https://github.com/atifaziz/NCrontab/issues/21">issue
     /// #21</a> (GetNextOccurrence throws if next occurrence produces
     /// invalid time).
