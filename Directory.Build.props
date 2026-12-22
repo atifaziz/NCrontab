@@ -2,7 +2,7 @@
   <PropertyGroup>
     <LangVersion>12</LangVersion>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <AnalysisLevel>8.0-all</AnalysisLevel>
+    <AnalysisLevel>11.0-all</AnalysisLevel>
     <Nullable>enable</Nullable>
     <CodeAnalysisTreatWarningsAsErrors>true</CodeAnalysisTreatWarningsAsErrors>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

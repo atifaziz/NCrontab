@@ -26,7 +26,7 @@ using NCrontab;
 
 namespace NCrontabViewer;
 
-public partial class MainForm : Form
+sealed partial class MainForm : Form
 {
     static readonly char[] Separators = [' '];
 
