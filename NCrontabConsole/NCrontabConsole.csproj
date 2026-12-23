@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <DebugType>portable</DebugType>
     <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
     <GenerateAssemblyTitleAttribute>false</GenerateAssemblyTitleAttribute>
     <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
     <GenerateAssemblyVersionAttribute>false</GenerateAssemblyVersionAttribute>
