@@ -94,10 +94,18 @@ public sealed partial class CrontabSchedule
 
     public static CrontabSchedule? TryParse(string expression) => TryParse(expression, null);
 
-    public static bool TryParse(string expression, out CrontabSchedule? schedule) =>
+    public static bool TryParse(string expression,
+                                #if NO_NULL_STATE_ATTRIBUTES
+                                [System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+                                #endif
+                                out CrontabSchedule? schedule) =>
         (schedule = TryParse(expression, null)) != null;
 
-    public static bool TryParse(string expression, ParseOptions? options, out CrontabSchedule? schedule) =>
+    public static bool TryParse(string expression, ParseOptions? options,
+                                #if NO_NULL_STATE_ATTRIBUTES
+                                [System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+                                #endif
+                                out CrontabSchedule? schedule) =>
         (schedule = TryParse(expression, options)) != null;
 
     public static CrontabSchedule? TryParse(string expression, ParseOptions? options) =>
