@@ -18,6 +18,7 @@ NCrontab.CrontabFieldKind.Minute = 1 -> NCrontab.CrontabFieldKind
 NCrontab.CrontabFieldKind.Month = 4 -> NCrontab.CrontabFieldKind
 NCrontab.CrontabFieldKind.Second = 0 -> NCrontab.CrontabFieldKind
 NCrontab.CrontabSchedule
+NCrontab.CrontabScheduleExtensions
 NCrontab.CrontabSchedule.GetNextOccurrence(System.DateTime baseTime) -> System.DateTime
 NCrontab.CrontabSchedule.GetNextOccurrence(System.DateTime baseTime, System.DateTime endTime) -> System.DateTime
 NCrontab.CrontabSchedule.GetNextOccurrences(System.DateTime baseTime, System.DateTime endTime) -> System.Collections.Generic.IEnumerable<System.DateTime>!
@@ -47,5 +48,5 @@ static NCrontab.CrontabSchedule.TryParse(string! expression) -> NCrontab.Crontab
 static NCrontab.CrontabSchedule.TryParse(string! expression, NCrontab.CrontabSchedule.ParseOptions? options) -> NCrontab.CrontabSchedule?
 static NCrontab.CrontabSchedule.TryParse<T>(string! expression, NCrontab.CrontabSchedule.ParseOptions? options, System.Func<NCrontab.CrontabSchedule!, T>! valueSelector, System.Func<NCrontab.ExceptionProvider!, T>! errorSelector) -> T
 static NCrontab.CrontabSchedule.TryParse<T>(string! expression, System.Func<NCrontab.CrontabSchedule!, T>! valueSelector, System.Func<NCrontab.ExceptionProvider!, T>! errorSelector) -> T
-static NCrontab.CrontabSchedule.TryParse(string! expression, NCrontab.CrontabSchedule.ParseOptions! options, out NCrontab.CrontabSchedule? schedule) -> bool
-static NCrontab.CrontabSchedule.TryParse(string! expression, out NCrontab.CrontabSchedule? schedule) -> bool
+static NCrontab.CrontabScheduleExtensions.GetNextOccurrences(this System.Collections.Generic.IEnumerable<NCrontab.CrontabSchedule!>! schedules, System.DateTime baseTime, System.DateTime endTime) -> System.Collections.Generic.IEnumerable<System.DateTime>!
+static NCrontab.CrontabScheduleExtensions.GetNextOccurrences<T>(this System.Collections.Generic.IEnumerable<NCrontab.CrontabSchedule!>! schedules, System.DateTime baseTime, System.DateTime endTime, System.Func<NCrontab.CrontabSchedule!, System.DateTime, T>! resultSelector) -> System.Collections.Generic.IEnumerable<T>!

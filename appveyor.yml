@@ -10,23 +10,24 @@ branches:
     - wip
 skip_commits:
   files:
-    - '.gitignore'
+    - '.git*'
     - '*.md'
     - '*.txt'
 skip_tags: true
 pull_requests:
   do_not_increment_build_number: true
 environment:
+  DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
 install:
   - cmd: curl -OsSL https://dot.net/v1/dotnet-install.ps1
   - ps: if ($isWindows) { ./dotnet-install.ps1 -JsonFile global.json }
-  - ps: if ($isWindows) { ./dotnet-install.ps1 -Runtime dotnet -Version 6.0.16 }
+  - ps: if ($isWindows) { ./dotnet-install.ps1 -Runtime dotnet -Version 10.0.16 }
   - sh: curl -OsSL https://dot.net/v1/dotnet-install.sh
   - sh: chmod +x dotnet-install.sh
   - sh: ./dotnet-install.sh --jsonfile global.json
-  - sh: ./dotnet-install.sh --runtime dotnet --version 6.0.16
+  - sh: ./dotnet-install.sh --runtime dotnet --version 10.0.16
   - sh: export PATH="$HOME/.dotnet:$PATH"
 before_build:
 - dotnet --info
@@ -34,6 +35,17 @@ build_script:
 - ps: |-
     $id = ([datetimeoffset]$env:APPVEYOR_REPO_COMMIT_TIMESTAMP).ToUniversalTime().ToString('yyyyMMdd''t''HHmm')
     if ($isWindows) { .\pack.cmd ci-$id }
+after_build:
+- ps: |
+    if ($isWindows) {
+      dotnet tool restore
+      dir dist\*.nupkg | % {
+        dotnet meziantou.validate-nuget-package --excluded-rules IconMustBeSet $_
+        if ($LASTEXITCODE) {
+          throw "Package validation failed: $_"
+        }
+      }
+    }
 test_script:
 - cmd: |
     call test.cmd
@@ -55,7 +67,7 @@ for:
       secure: fhGwXyO35FSshRzs5GWmF1LJTrd1sIqmS/jNCSfO2LfOciuYAKiXuFMYZFGiTAl+
     symbol_server: https://www.myget.org/F/raboof/symbols/api/v2/package
     on:
-      branch: deploy
+      branch: master
 notifications:
 - provider: Email
   to:
