@@ -398,7 +398,7 @@ public sealed class CrontabScheduleTests
     /// <a href="https://github.com/atifaziz/NCrontab/issues/43">issue
     /// #43</a>. A field value or interval that overflows
     /// <see cref="int"/> must be reported as a <see cref="CrontabException"/>
-    /// (and cause <see cref="CrontabSchedule.TryParse"/> to return <c>null</c>)
+    /// (and cause <see cref="CrontabSchedule.TryParse(string)"/> to return <c>null</c>)
     /// rather than leak an <see cref="OverflowException"/>.
     /// </summary>
 
