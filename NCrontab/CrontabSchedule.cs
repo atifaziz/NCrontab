@@ -20,6 +20,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 
@@ -95,17 +96,11 @@ public sealed partial class CrontabSchedule
     public static CrontabSchedule? TryParse(string expression) => TryParse(expression, null);
 
     public static bool TryParse(string expression,
-                                #if !NO_NULL_STATE_ATTRIBUTES
-                                [System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-                                #endif
-                                out CrontabSchedule? schedule) =>
+                                [NotNullWhen(true)] out CrontabSchedule? schedule) =>
         (schedule = TryParse(expression, null)) != null;
 
     public static bool TryParse(string expression, ParseOptions? options,
-                                #if !NO_NULL_STATE_ATTRIBUTES
-                                [System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
-                                #endif
-                                out CrontabSchedule? schedule) =>
+                                [NotNullWhen(true)] out CrontabSchedule? schedule) =>
         (schedule = TryParse(expression, options)) != null;
 
     public static CrontabSchedule? TryParse(string expression, ParseOptions? options) =>
