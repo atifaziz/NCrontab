@@ -3,7 +3,7 @@
 [![Build Status][build-badge]][builds]
 [![NuGet][nuget-badge]][nuget-pkg]
 
-NCrontab is a library targeting [.NET Standard Library][netstd] 1.0 that
+NCrontab is a library targeting [.NET Standard Library][netstd] 2.0 that
 facilitates:
 
 * Parsing of crontab expressions
