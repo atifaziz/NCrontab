@@ -221,6 +221,13 @@ public sealed partial class CrontabField : ICrontabField
         if (interval < 1)
             interval = 1;
 
+        //
+        // An interval that covers the whole field can only match the start value, so cap it there
+        // to keep the index below from overflowing.
+        //
+
+        interval = Math.Min(interval, this.impl.ValueCount);
+
         int i;
 
         //
