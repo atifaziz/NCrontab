@@ -544,10 +544,19 @@ public sealed class CrontabScheduleTests
 
     static void CronCall(string startTimeString, string cronExpression, string nextTimeString, ParseOptions options)
     {
-        var schedule = CrontabSchedule.Parse(cronExpression, options);
-        var next = schedule.GetNextOccurrence(Time(startTimeString));
+        void Test(CrontabSchedule schedule)
+        {
+            var next = schedule.GetNextOccurrence(Time(startTimeString));
 
-        Assert.Equal(nextTimeString, TimeString(next));
+            Assert.Equal(nextTimeString, TimeString(next));
+        }
+
+        Test(CrontabSchedule.Parse(cronExpression, options));
+
+        if (!CrontabSchedule.TryParse(cronExpression, options, out var schedule))
+            Assert.Fail();
+
+        Test(schedule);
     }
 
     static void CronFinite(string cronExpression, string startTimeString, string endTimeString, ParseOptions options)
