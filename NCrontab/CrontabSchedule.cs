@@ -90,12 +90,12 @@ public sealed partial class CrontabSchedule
     public static CrontabSchedule Parse(string expression) => Parse(expression, null);
 
     public static CrontabSchedule Parse(string expression, ParseOptions? options) =>
-        TryParse(expression, options, static v => v, e => throw e());
+        TryParse(expression, options, static v => v, static e => throw e());
 
     public static CrontabSchedule? TryParse(string expression) => TryParse(expression, null);
 
     public static CrontabSchedule? TryParse(string expression, ParseOptions? options) =>
-        TryParse(expression ?? string.Empty, options, static v => (CrontabSchedule?)v, _ => null);
+        TryParse(expression ?? string.Empty, options, static v => (CrontabSchedule?)v, static _ => null);
 
     public static T TryParse<T>(string expression,
                                 Func<CrontabSchedule, T> valueSelector,
