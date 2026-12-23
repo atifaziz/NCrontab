@@ -46,7 +46,7 @@ public sealed partial class CrontabField : ICrontabField
         TryParse(kind, expression, v => v, static e => throw e());
 
     public static CrontabField? TryParse(CrontabFieldKind kind, string expression) =>
-        TryParse(kind, expression, static v => (CrontabField?)v, _ => null);
+        TryParse(kind, expression, static v => (CrontabField?)v, static _ => null);
 
     public static T TryParse<T>(CrontabFieldKind kind, string expression,
                                 Func<CrontabField, T> valueSelector,

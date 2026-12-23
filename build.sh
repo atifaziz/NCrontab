@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 for p in NCrontab NCrontab.Signed; do {
     dotnet restore $p
     for c in Debug Release; do {
-        for f in netstandard1.0 netstandard2.0; do {
+        for f in netstandard2.0; do {
             dotnet build --no-restore -c $c -f $f $p
         }
         done

@@ -1,3 +1,0 @@
-#nullable enable
-static NCrontab.CrontabSchedule.TryParse(string! expression, NCrontab.CrontabSchedule.ParseOptions? options, out NCrontab.CrontabSchedule? schedule) -> bool
-static NCrontab.CrontabSchedule.TryParse(string! expression, out NCrontab.CrontabSchedule? schedule) -> bool

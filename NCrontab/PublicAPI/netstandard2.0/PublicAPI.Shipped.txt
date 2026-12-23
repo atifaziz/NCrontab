@@ -27,6 +27,7 @@ NCrontab.CrontabSchedule.ParseOptions.IncludingSeconds.set -> void
 NCrontab.CrontabSchedule.ParseOptions.ParseOptions() -> void
 NCrontab.CrontabScheduleExtensions
 NCrontab.ExceptionProvider
+virtual NCrontab.ExceptionProvider.Invoke() -> System.Exception!
 NCrontab.ICrontabField
 NCrontab.ICrontabField.Contains(int value) -> bool
 NCrontab.ICrontabField.GetFirst() -> int
