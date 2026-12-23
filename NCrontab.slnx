@@ -1,0 +1,42 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="DebugSigned" />
+    <BuildType Name="Release" />
+    <BuildType Name="ReleaseSigned" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="appveyor.yml" />
+    <File Path="build.cmd" />
+    <File Path="build.sh" />
+    <File Path="COPYING.txt" />
+    <File Path="Directory.Build.props" />
+    <File Path="global.json" />
+    <File Path="pack.cmd" />
+    <File Path="README.md" />
+    <File Path="SolutionInfo.cs" />
+    <File Path="test.cmd" />
+    <File Path="test.sh" />
+  </Folder>
+  <Project Path="NCrontab.Signed/NCrontab.Signed.csproj">
+    <BuildType Solution="DebugSigned|*" Project="Debug" />
+    <BuildType Solution="ReleaseSigned|*" Project="Release" />
+  </Project>
+  <Project Path="NCrontab.Tests/NCrontab.Tests.csproj">
+    <BuildType Solution="DebugSigned|*" Project="Debug" />
+    <BuildType Solution="ReleaseSigned|*" Project="Release" />
+  </Project>
+  <Project Path="NCrontab/NCrontab.csproj">
+    <BuildType Solution="DebugSigned|*" Project="Debug" />
+    <BuildType Solution="ReleaseSigned|*" Project="Release" />
+  </Project>
+  <Project Path="NCrontabConsole/NCrontabConsole.csproj">
+    <BuildType Solution="DebugSigned|*" Project="Debug" />
+    <BuildType Solution="ReleaseSigned|*" Project="Release" />
+  </Project>
+  <Project Path="NCrontabViewer/NCrontabViewer.csproj">
+    <BuildType Solution="DebugSigned|*" Project="Debug" />
+    <BuildType Solution="ReleaseSigned|*" Project="Debug" />
+  </Project>
+</Solution>
