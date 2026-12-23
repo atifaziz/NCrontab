@@ -413,6 +413,23 @@ public sealed class CrontabScheduleTests
 
     /// <summary>
     /// Test case for
+    /// <a href="https://github.com/atifaziz/NCrontab/issues/144">issue
+    /// #144</a>. An interval that steps past the end of the field must only
+    /// match the start value, even if adding it would overflow
+    /// <see cref="int"/>.
+    /// </summary>
+
+    [TestCase("1 * * * *"  , "1-59/2147483647 * * * *"  , false)]
+    [TestCase("5 * * * *"  , "5/2147483647 * * * *"     , false)]
+    [TestCase("59 * * * *" , "59/2147483647 * * * *"    , false)]
+    [TestCase("0 * * * *"  , "*/2147483647 * * * *"     , false)]
+    [TestCase("* * * 2 *"  , "* * * 2-12/2147483647 *"  , false)]
+    [TestCase("1 * * * * *", "1-59/2147483647 * * * * *", true )]
+    public void LargeIntervalInField(string format, string expression, bool includingSeconds) =>
+        Formatting(format, expression, includingSeconds);
+
+    /// <summary>
+    /// Test case for
     /// <a href="https://github.com/atifaziz/NCrontab/issues/21">issue
     /// #21</a> (GetNextOccurrence throws if next occurrence produces
     /// invalid time).
