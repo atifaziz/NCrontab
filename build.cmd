@@ -1,11 +1,7 @@
 @echo off
-pushd "%~dp0"
-call :main %*
+setlocal
+pushd "%~dp0" || exit /b 1
+dotnet tool restore && dotnet pwsh -NoProfile -File build.ps1 %*
+set EXIT_CODE=%ERRORLEVEL%
 popd
-goto :EOF
-
-:main
-    dotnet restore ^
- && dotnet build --no-restore -c Debug ^
- && dotnet build --no-restore -c Release
-goto :EOF
+exit /b %EXIT_CODE%

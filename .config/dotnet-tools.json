@@ -2,6 +2,13 @@
   "version": 1,
   "isRoot": true,
   "tools": {
+    "powershell": {
+      "version": "7.6.11",
+      "commands": [
+        "pwsh"
+      ],
+      "rollForward": false
+    },
     "dotnet-reportgenerator-globaltool": {
       "version": "5.1.22",
       "commands": [

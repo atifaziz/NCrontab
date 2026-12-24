@@ -194,6 +194,17 @@ The output from a run will:
 If two or more schedules produce the same occurrence then only one of them
 is returned.
 
+## Building, Testing, and Packing
+
+With the .NET SDK specified in `global.json`, run from the repository root:
+
+```shell
+dotnet tool restore
+dotnet pwsh -NoProfile -File build.ps1
+dotnet pwsh -NoProfile -File build.ps1 -Test
+dotnet pwsh -NoProfile -File build.ps1 -Pack
+```
+
 ---
 
 This product includes software developed by the [OpenSymphony Group].

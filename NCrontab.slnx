@@ -9,6 +9,7 @@
     <File Path=".editorconfig" />
     <File Path="appveyor.yml" />
     <File Path="build.cmd" />
+    <File Path="build.ps1" />
     <File Path="build.sh" />
     <File Path="COPYING.txt" />
     <File Path="Directory.Build.props" />

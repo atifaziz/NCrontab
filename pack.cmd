@@ -1,17 +1,7 @@
 @echo off
-pushd "%~dp0"
-call :main %*
+setlocal
+pushd "%~dp0" || exit /b 1
+dotnet tool restore && dotnet pwsh -NoProfile -File build.ps1 -Pack %*
+set EXIT_CODE=%ERRORLEVEL%
 popd
-goto :EOF
-
-:main
-setlocal
-set VERSION_SUFFIX=
-if not "%~1"=="" set VERSION_SUFFIX=--version-suffix %1
-call build && call :pack NCrontab && call :pack NCrontab.Signed
-goto :EOF
-
-:pack
-setlocal
-dotnet pack --no-build -c Release %VERSION_SUFFIX% %1
-goto :EOF
+exit /b %EXIT_CODE%
