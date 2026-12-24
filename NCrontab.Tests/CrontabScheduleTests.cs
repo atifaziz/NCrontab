@@ -54,12 +54,20 @@ public sealed class CrontabScheduleTests
     }
 
     [Fact]
-    public void TryParseNullString() =>
+    public void TryParseNullString()
+    {
         Assert.Null(CrontabSchedule.TryParse(null!));
+        Assert.False(CrontabSchedule.TryParse(null!, out var result));
+        Assert.Null(result);
+    }
 
     [Fact]
-    public void TryParseEmptyString() =>
+    public void TryParseEmptyString()
+    {
         Assert.Null(CrontabSchedule.TryParse(string.Empty));
+        Assert.False(CrontabSchedule.TryParse(string.Empty, out var result));
+        Assert.Null(result);
+    }
 
     [Fact]
     public void AllTimeString()
@@ -346,6 +354,8 @@ public sealed class CrontabScheduleTests
         void Act() => CrontabSchedule.Parse(expression, options);
         _ = Assert.Throws<CrontabException>(Act);
         Assert.Null(CrontabSchedule.TryParse(expression, options));
+        Assert.False(CrontabSchedule.TryParse(expression, options, out var result));
+        Assert.Null(result);
     }
 
     [Theory]
@@ -534,10 +544,19 @@ public sealed class CrontabScheduleTests
 
     static void CronCall(string startTimeString, string cronExpression, string nextTimeString, ParseOptions options)
     {
-        var schedule = CrontabSchedule.Parse(cronExpression, options);
-        var next = schedule.GetNextOccurrence(Time(startTimeString));
+        void Test(CrontabSchedule schedule)
+        {
+            var next = schedule.GetNextOccurrence(Time(startTimeString));
 
-        Assert.Equal(nextTimeString, TimeString(next));
+            Assert.Equal(nextTimeString, TimeString(next));
+        }
+
+        Test(CrontabSchedule.Parse(cronExpression, options));
+
+        if (!CrontabSchedule.TryParse(cronExpression, options, out var schedule))
+            Assert.Fail();
+
+        Test(schedule);
     }
 
     static void CronFinite(string cronExpression, string startTimeString, string endTimeString, ParseOptions options)
