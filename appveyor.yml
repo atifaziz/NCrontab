@@ -23,7 +23,11 @@ environment:
 install:
   - cmd: curl -OsSL https://dot.net/v1/dotnet-install.ps1
   - ps: if ($isWindows) { ./dotnet-install.ps1 -JsonFile global.json }
-  - ps: if ($isWindows) { ./dotnet-install.ps1 -Runtime dotnet -Version 10.0.16 }
+  - ps: |
+      if ($isWindows) {
+        ./dotnet-install.ps1 -Runtime dotnet -Version 10.0.16
+        ./dotnet-install.ps1 -Runtime windowsdesktop -Version 10.0.16 # required by "pwsh" tool
+      }
   - sh: curl -OsSL https://dot.net/v1/dotnet-install.sh
   - sh: chmod +x dotnet-install.sh
   - sh: ./dotnet-install.sh --jsonfile global.json
